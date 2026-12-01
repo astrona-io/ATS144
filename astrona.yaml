@@ -1,0 +1,184 @@
+# Course manifest for ATS144 - Podman Fundamentals: Rootless Containers.
+#
+# One entry per module under `modules:`, in section order. A module lists its
+# landing page (course-000.md), its parts (course-0N0-*.md) and, right after
+# the part a lab practises, the lab's question.md, the `type: lab` entry and
+# the lab's solution.md. The summary page and the knowledge check come last.
+# The first module of the section opens with the section introduction.
+# The final domain quiz closes the course. Playgrounds are not listed: the
+# playground marker on the landing page shows them.
+#
+# Every `path:` is relative to this file.
+training:
+  id: ATS144
+  title: 'Podman Fundamentals: Rootless Containers'
+  maturity: alpha
+  description: What rootless means, how user namespaces map container users to your own, and the limits
+    of rootless containers.
+modules:
+- id: module-intro
+  title: Introduction
+  description: Who the course is for, how to set up your machine and how the course is made.
+  content:
+  - type: reading
+    title: Introduction
+    path: sections/intro/00-introduction.md
+  - type: reading
+    title: Welcome To The Course
+    path: sections/intro/10-welcome.md
+  - type: reading
+    title: Get Your Machine Ready
+    path: sections/intro/20-get-your-machine-ready.md
+  - type: reading
+    title: How This Course Is Made
+    path: sections/intro/30-how-this-course-is-made.md
+- id: module-010-01
+  title: What Rootless Means
+  description: A rootless container runs as your user; container root maps to you, which keeps the blast
+    radius small.
+  content:
+  - type: reading
+    title: Rootless Containers
+    path: sections/section-010/00-introduction.md
+  - type: reading
+    title: What Rootless Means
+    path: sections/section-010/module-10/course-000.md
+  - type: reading
+    title: Runs As Your User
+    path: sections/section-010/module-10/course-010-runs-as-your-user.md
+  - type: reading
+    title: Container Root Maps To You
+    path: sections/section-010/module-10/course-020-container-root-maps-to-you.md
+  - type: reading
+    title: Compare The Container User And The Host User — Task
+    path: sections/section-010/module-10/labs/lab-01/question.md
+  - type: lab
+    title: Compare The Container User And The Host User
+    path: sections/section-010/module-10/labs/lab-01
+    difficulty: beginner
+    estimated_duration: 10m
+    topic: rootless-users
+    task_kind: build
+    learning_goals:
+    - Run a rootless container, compare its container users with its host users with podman top and name
+      the host user of container root.
+    tags:
+    - podman
+    - rootless-users
+    resources:
+    - name: podman-top(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-top.1.html
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
+  - type: reading
+    title: Compare The Container User And The Host User — Solution
+    path: sections/section-010/module-10/labs/lab-01/solution.md
+  - type: reading
+    title: A Smaller Blast Radius
+    path: sections/section-010/module-10/course-030-smaller-blast-radius.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-10/course-100-summary.md
+  - type: quiz
+    title: What Rootless Means Knowledge Check
+    path: sections/section-010/module-10/quiz.yaml
+    question_count: 8
+    pass_score: 70
+- id: module-010-02
+  title: User Namespaces
+  description: Read /etc/subuid and /etc/subgid and the UID map, use podman unshare, and fix bind-mount
+    file ownership.
+  content:
+  - type: reading
+    title: User Namespaces
+    path: sections/section-010/module-20/course-000.md
+  - type: reading
+    title: Subordinate IDs
+    path: sections/section-010/module-20/course-010-subordinate-ids.md
+  - type: reading
+    title: Volume File Ownership
+    path: sections/section-010/module-20/course-020-volume-file-ownership.md
+  - type: reading
+    title: Fix A Permission Error On A Bind-Mounted Folder — Task
+    path: sections/section-010/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Fix A Permission Error On A Bind-Mounted Folder
+    path: sections/section-010/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: rootless-userns
+    task_kind: build
+    learning_goals:
+    - Fix a rootless container that cannot write to its bind-mounted folder, without opening the folder
+      to every user.
+    tags:
+    - podman
+    - rootless-userns
+    resources:
+    - name: podman-unshare(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-unshare.1.html
+    - name: podman-run(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
+  - type: reading
+    title: Fix A Permission Error On A Bind-Mounted Folder — Solution
+    path: sections/section-010/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-20/course-100-summary.md
+  - type: quiz
+    title: User Namespaces Knowledge Check
+    path: sections/section-010/module-20/quiz.yaml
+    question_count: 8
+    pass_score: 70
+- id: module-010-03
+  title: Rootless Limits
+  description: Ports below 1024, the pasta network and the rootless storage in your home directory.
+  content:
+  - type: reading
+    title: Rootless Limits
+    path: sections/section-010/module-30/course-000.md
+  - type: reading
+    title: Low Ports
+    path: sections/section-010/module-30/course-010-low-ports.md
+  - type: reading
+    title: Publish A Rootless Web Server On Port 8080 — Task
+    path: sections/section-010/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Publish A Rootless Web Server On Port 8080
+    path: sections/section-010/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 10m
+    topic: rootless-ports
+    task_kind: build
+    learning_goals:
+    - Replace a container that failed on host port 80 with a rootless web server on host port 8080, and
+      record the unprivileged port limit.
+    tags:
+    - podman
+    - rootless-ports
+    resources:
+    - name: podman-run(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
+  - type: reading
+    title: Publish A Rootless Web Server On Port 8080 — Solution
+    path: sections/section-010/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Network And Storage
+    path: sections/section-010/module-30/course-020-network-and-storage.md
+  - type: reading
+    title: Summary
+    path: sections/section-010/module-30/course-100-summary.md
+  - type: quiz
+    title: Rootless Limits Knowledge Check
+    path: sections/section-010/module-30/quiz.yaml
+    question_count: 7
+    pass_score: 70
+  - type: quiz
+    title: Final Domain Quiz
+    path: sections/final-domain-quiz.yaml
+    question_count: 12
+    pass_score: 70

@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">Publishing a rootless port below and above 1024</title>
+  <desc id="desc">student runs podman run with -p 80:80 and with -p 8080:80. pasta, running as student, asks the kernel to open host port 80, and the kernel refuses because 80 is below net.ipv4.ip_unprivileged_port_start, 1024. Host port 8080 is allowed, and pasta forwards it to port 80 inside the container.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ask, .ok, .drop, .blue { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .small { font-size: 12px; fill: #52606d; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="drop" x="20" y="40" width="200" height="60" rx="8"/>
+  <text class="code" x="36" y="66">-p 80:80</text>
+  <text class="small" x="36" y="88">host port 80</text>
+  <rect class="ok" x="20" y="170" width="200" height="60" rx="8"/>
+  <text class="code" x="36" y="196">-p 8080:80</text>
+  <text class="small" x="36" y="218">host port 8080</text>
+
+  <rect class="ask" x="290" y="90" width="250" height="90" rx="8"/>
+  <text class="strong" x="306" y="116">kernel check</text>
+  <text class="code" x="306" y="140">port &gt;= 1024 ?</text>
+  <text class="small" x="306" y="164">ip_unprivileged_port_start</text>
+
+  <rect class="blue" x="610" y="150" width="230" height="100" rx="8"/>
+  <text class="strong" x="626" y="176">container (rootless)</text>
+  <text class="code" x="626" y="200">nginx listens on 80</text>
+  <text class="small" x="626" y="224">pasta forwards 8080 to 80</text>
+
+  <path class="dashed" d="M220 70 L290 115" marker-end="url(#arrowbad)"/>
+  <path class="okline" d="M220 200 L290 160" marker-end="url(#arrowok)"/>
+  <path class="dashed" d="M540 110 L620 70" marker-end="url(#arrowbad)"/>
+  <text class="code" x="626" y="66">Permission denied</text>
+  <path class="okline" d="M540 160 L610 190" marker-end="url(#arrowok)"/>
+  <text class="small" x="20" y="276">The limit is the host port. The container port can stay 80.</text>
+</svg>
