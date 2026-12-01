@@ -12,6 +12,7 @@
 training:
   id: ATS144
   title: 'Podman Fundamentals: Rootless Containers'
+  maturity: alpha
   description: What rootless means, how user namespaces map container users to your own, and the limits
     of rootless containers.
 modules:
@@ -64,6 +65,11 @@ modules:
     tags:
     - podman
     - rootless-users
+    resources:
+    - name: podman-top(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-top.1.html
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
   - type: reading
     title: Compare The Container User And The Host User — Solution
     path: sections/section-010/module-10/labs/lab-01/solution.md
@@ -108,6 +114,13 @@ modules:
     tags:
     - podman
     - rootless-userns
+    resources:
+    - name: podman-unshare(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-unshare.1.html
+    - name: podman-run(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
   - type: reading
     title: Fix A Permission Error On A Bind-Mounted Folder — Solution
     path: sections/section-010/module-20/labs/lab-01/solution.md
@@ -145,6 +158,11 @@ modules:
     tags:
     - podman
     - rootless-ports
+    resources:
+    - name: podman-run(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
   - type: reading
     title: Publish A Rootless Web Server On Port 8080 — Solution
     path: sections/section-010/module-30/labs/lab-01/solution.md
