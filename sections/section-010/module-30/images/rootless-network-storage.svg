@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 290" width="860" height="290" role="img" aria-labelledby="title desc">
+  <title id="title">Network and storage of a rootless container</title>
+  <desc id="desc">Everything runs as student. The container's network goes through pasta, a user process of student, which sends packets out through normal host sockets. The container's image layers and writable layer live in /home/student/.local/share/containers/storage.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .drop { fill: #fde8e8; stroke: #c53030; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ask, .ok, .drop, .blue { stroke-width: 1.5; }
+    .frame { fill: none; stroke: #9aa5b4; stroke-width: 1.5; stroke-dasharray: 5 4; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .small { font-size: 12px; fill: #52606d; }
+    .strong { font-weight: 600; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+    .okline { fill: none; stroke: #2f855a; stroke-width: 1.75; }
+    .dashed { fill: none; stroke: #c53030; stroke-width: 1.5; stroke-dasharray: 6 5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowok" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#2f855a" d="M0 0 L10 5 L0 10 z"/></marker>
+    <marker id="arrowbad" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#c53030" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="frame" x="20" y="30" width="820" height="240" rx="10"/>
+  <text class="label" x="36" y="54">EVERYTHING RUNS AS STUDENT</text>
+  <rect class="blue" x="300" y="80" width="260" height="80" rx="8"/>
+  <text class="strong" x="316" y="108">container</text>
+  <text class="code" x="316" y="134">nginx, port 80</text>
+
+  <rect class="ok" x="40" y="80" width="200" height="80" rx="8"/>
+  <text class="strong" x="56" y="108">pasta</text>
+  <text class="small" x="56" y="132">user process, normal</text>
+  <text class="small" x="56" y="150">host sockets</text>
+
+  <rect class="box" x="620" y="80" width="200" height="80" rx="8"/>
+  <text class="strong" x="636" y="108">network</text>
+  <text class="small" x="636" y="132">host port 8080 and the</text>
+  <text class="small" x="636" y="150">outside world</text>
+
+  <rect class="ask" x="230" y="190" width="400" height="60" rx="8"/>
+  <text class="code" x="246" y="216">~/.local/share/containers/storage</text>
+  <text class="small" x="246" y="238">image layers and writable layers</text>
+
+  <path class="line" d="M300 120 L240 120" marker-end="url(#arrow)"/>
+  <path class="line" d="M140 80 C140 40 720 40 720 78" marker-end="url(#arrow)"/>
+  <path class="line" d="M430 160 L430 190" marker-end="url(#arrow)"/>
+</svg>

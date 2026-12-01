@@ -1,0 +1,149 @@
+# Knowledge check for module 30. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats144-010-03
+course_id: ATS144
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-010/module-30
+  title: Rootless Limits
+placement:
+  position: after
+  reading: sections/section-010/module-30/course-100-summary.md
+questions:
+- id: ats144-010-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the rootless port limit.
+  source_readings:
+  - sections/section-010/module-30/course-010-low-ports.md
+  prompt: Why does `podman run -p 80:80 ...` fail for a normal user?
+  options:
+  - id: a
+    text: Host ports below net.ipv4.ip_unprivileged_port_start, 1024 by default, need root.
+    explanation: Correct.
+  - id: b
+    text: nginx cannot listen on port 80 in a container.
+    explanation: Inside the container it can.
+  - id: c
+    text: Port 80 is always used by the host firewall.
+    explanation: The kernel refuses the port, not the firewall.
+  correct_option: a
+  explanation: pasta opens the host port as your user, and the kernel refuses ports below the limit.
+- id: ats144-010-03-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Publish a rootless port above 1024.
+  source_readings:
+  - sections/section-010/module-30/course-010-low-ports.md
+  prompt: Which option publishes container port 80 on host port 8080?
+  options:
+  - id: a
+    text: --port 80 --host-port 8080
+    explanation: These options do not exist.
+  - id: b
+    text: -p 8080:80
+    explanation: Correct. The host port comes first.
+  - id: c
+    text: -p 80:8080
+    explanation: This asks for host port 80.
+  correct_option: b
+  explanation: -p takes host port, then container port.
+- id: ats144-010-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the rootless port limit.
+  source_readings:
+  - sections/section-010/module-30/course-010-low-ports.md
+  prompt: A container failed with host port 80 and is in the state Created. How do you publish it on 8080?
+  options:
+  - id: a
+    text: Run podman start with -p 8080:80.
+    explanation: podman start has no -p; ports are fixed at create.
+  - id: b
+    text: Edit the port with podman update.
+    explanation: Published ports cannot be changed on an existing container.
+  - id: c
+    text: Remove it and run it again with -p 8080:80.
+    explanation: Correct.
+  correct_option: c
+  explanation: The port mappings are part of the configuration written when the container is created.
+- id: ats144-010-03-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the rootless port limit.
+  source_readings:
+  - sections/section-010/module-30/course-010-low-ports.md
+  prompt: Which command prints only the value of the unprivileged port limit?
+  options:
+  - id: a
+    text: sysctl -n net.ipv4.ip_unprivileged_port_start
+    explanation: Correct.
+  - id: b
+    text: sysctl net.ipv4.ip_unprivileged_port_start
+    explanation: This prints the name and the value.
+  - id: c
+    text: podman info --format {{.Ports}}
+    explanation: podman info has no such field.
+  correct_option: a
+  explanation: sysctl -n prints the value alone.
+- id: ats144-010-03-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain pasta.
+  source_readings:
+  - sections/section-010/module-30/course-020-network-and-storage.md
+  prompt: Which program gives rootless Podman containers their network?
+  options:
+  - id: a
+    text: iptables
+    explanation: A normal user cannot change iptables rules.
+  - id: b
+    text: pasta
+    explanation: Correct.
+  - id: c
+    text: dockerd
+    explanation: Podman has no daemon.
+  correct_option: b
+  explanation: podman info --format {{.Host.RootlessNetworkCmd}} prints pasta.
+- id: ats144-010-03-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain pasta.
+  source_readings:
+  - sections/section-010/module-30/course-020-network-and-storage.md
+  prompt: Why does a rootless container not get a veth pair on the host like a rootful one?
+  options:
+  - id: a
+    text: veth pairs are only for IPv6.
+    explanation: veth works for every protocol.
+  - id: b
+    text: SELinux blocks all veth devices.
+    explanation: SELinux is not the reason.
+  - id: c
+    text: Creating network devices on the host needs root; pasta forwards packets as a user process instead.
+    explanation: Correct.
+  correct_option: c
+  explanation: pasta runs as your user and uses normal host sockets.
+- id: ats144-010-03-q07
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find rootless storage.
+  source_readings:
+  - sections/section-010/module-30/course-020-network-and-storage.md
+  prompt: Where does rootless Podman store the images of student?
+  options:
+  - id: a
+    text: /home/student/.local/share/containers/storage
+    explanation: Correct.
+  - id: b
+    text: /var/lib/containers/storage
+    explanation: That is root's store.
+  - id: c
+    text: /run/user/1001/containers
+    explanation: That holds runtime files, removed at logout.
+  correct_option: a
+  explanation: Each user has their own store in their home directory.

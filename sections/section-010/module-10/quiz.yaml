@@ -1,0 +1,168 @@
+# Knowledge check for module 10. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats144-010-01
+course_id: ATS144
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-010/module-10
+  title: What Rootless Means
+placement:
+  position: after
+  reading: sections/section-010/module-10/course-100-summary.md
+questions:
+- id: ats144-010-01-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what rootless means.
+  source_readings:
+  - sections/section-010/module-10/course-010-runs-as-your-user.md
+  prompt: What does it mean that Podman runs a container rootless?
+  options:
+  - id: a
+    text: A normal user starts the container, and its processes belong to that user on the host.
+    explanation: Correct.
+  - id: b
+    text: The container has no root user inside.
+    explanation: Root inside the container is normal; rootless is about the host.
+  - id: c
+    text: A root service starts the container on behalf of the user.
+    explanation: Podman has no such service.
+  correct_option: a
+  explanation: 'Rootless means no root on the host: the container processes belong to the user who started them.'
+- id: ats144-010-01-q02
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what rootless means.
+  source_readings:
+  - sections/section-010/module-10/course-010-runs-as-your-user.md
+  prompt: Which command prints true when your Podman runs rootless?
+  options:
+  - id: a
+    text: sudo podman info
+    explanation: sudo runs Podman as root, so it reports false.
+  - id: b
+    text: podman info --format '{{.Host.Security.Rootless}}'
+    explanation: Correct.
+  - id: c
+    text: podman version --rootless
+    explanation: This flag does not exist.
+  correct_option: b
+  explanation: The field Host.Security.Rootless of podman info is true for a normal user.
+- id: ats144-010-01-q03
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare the container user and the host user.
+  source_readings:
+  - sections/section-010/module-10/course-020-container-root-maps-to-you.md
+  prompt: Which command shows, for each process of the container web, the user inside the container and the user on the host?
+  options:
+  - id: a
+    text: podman ps --users web
+    explanation: podman ps has no such option.
+  - id: b
+    text: podman top web
+    explanation: Without descriptors, podman top shows only the inside view.
+  - id: c
+    text: podman top web user huser
+    explanation: Correct.
+  correct_option: c
+  explanation: The descriptor user is the container user and huser is the host user.
+- id: ats144-010-01-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Compare the container user and the host user.
+  source_readings:
+  - sections/section-010/module-10/course-020-container-root-maps-to-you.md
+  prompt: '`podman top web user huser` prints `root 1001` for the first process. You are student with UID 1001. What does this mean?'
+  options:
+  - id: a
+    text: The process is root inside the container and runs as student on the host.
+    explanation: Correct.
+  - id: b
+    text: The process runs as root on the host.
+    explanation: HUSER 1001 is student, not root.
+  - id: c
+    text: Podman failed to map the user.
+    explanation: This is the normal map of a rootless container.
+  correct_option: a
+  explanation: Container root maps to the UID of the user who started the container.
+- id: ats144-010-01-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare the container user and the host user.
+  source_readings:
+  - sections/section-010/module-10/course-020-container-root-maps-to-you.md
+  prompt: The nginx workers show HUSER 589924, and `id -nu 589924` finds no account. Why?
+  options:
+  - id: a
+    text: The account was removed after the container started.
+    explanation: The UID never had an account.
+  - id: b
+    text: Container users other than root map to spare UIDs that belong to no account.
+    explanation: Correct.
+  - id: c
+    text: The workers run as host root.
+    explanation: Host root is UID 0.
+  correct_option: b
+  explanation: Only container root maps to your own UID; the others come from your spare range.
+- id: ats144-010-01-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the blast radius of rootless containers.
+  source_readings:
+  - sections/section-010/module-10/course-030-smaller-blast-radius.md
+  prompt: A process escapes from a rootless container started by student. Which rights does it have on the host?
+  options:
+  - id: a
+    text: The rights of root.
+    explanation: That is the case for a rootful container.
+  - id: b
+    text: No rights at all.
+    explanation: It keeps the rights of the user who started the container.
+  - id: c
+    text: The rights of student.
+    explanation: Correct.
+  correct_option: c
+  explanation: Container root is student on the host, so an escape gets the rights of student.
+- id: ats144-010-01-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the blast radius of rootless containers.
+  source_readings:
+  - sections/section-010/module-10/course-030-smaller-blast-radius.md
+  prompt: A rootless container mounts the host /etc read-only. Why does `cat /host-etc/shadow` fail although the process is root inside?
+  options:
+  - id: a
+    text: On the host the process is student, who may not read /etc/shadow.
+    explanation: Correct.
+  - id: b
+    text: Read-only mounts hide every file.
+    explanation: Other files of /etc can be read.
+  - id: c
+    text: busybox cannot read text files.
+    explanation: cat works on any file it may open.
+  correct_option: a
+  explanation: The kernel checks the host UID. Host root files show up as nobody, UID 65534, inside the container.
+- id: ats144-010-01-q08
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain the blast radius of rootless containers.
+  source_readings:
+  - sections/section-010/module-10/course-030-smaller-blast-radius.md
+  prompt: Which statement about rootless containers is true?
+  options:
+  - id: a
+    text: They cannot run images that use root inside.
+    explanation: Root inside works; it maps to you.
+  - id: b
+    text: They protect the host and other users, but not your own files.
+    explanation: Correct.
+  - id: c
+    text: They make SELinux unnecessary.
+    explanation: SELinux is another layer of protection.
+  correct_option: b
+  explanation: An escape gets your rights, so your own files are still at risk.
