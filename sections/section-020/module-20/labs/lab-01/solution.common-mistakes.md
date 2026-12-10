@@ -36,3 +36,9 @@ Run `podman unshare podman mount beacon-144`.
 Symptom: `rootfs-path` fails with "~/beacon-144-rootfs.txt must hold the path that podman mount prints for beacon-144".
 
 Every container has its own mount path, and it changes when you recreate the container. Save the path again after the last `podman run` of `beacon-144`.
+
+## No free IDs for the auto container
+
+Symptom: `podman run --userns=auto:size=4096 ...` fails with `Error: creating container storage: not enough unused IDs in user namespace`.
+
+`cargo-144` or `probe-144` already exists. A container made with `keep-id` or `nomap` uses your whole subordinate range, even after it has stopped, so no free block is left. Remove that container, start `beacon-144`, then create the other container again.

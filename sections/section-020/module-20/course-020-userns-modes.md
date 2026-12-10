@@ -80,4 +80,5 @@ You now know how to choose the map of one container and how to read it. The lab 
 > [!WARNING]
 > - With `--userns=keep-id`, the container's command runs as your UID, not as root. A program that must start as root, such as nginx, fails to create its folders.
 > - Two `auto` containers get separate blocks only when both use `--userns=auto`. A container with the default map can still use any UID of your range.
+> - A container made with `keep-id` or `nomap`, even a stopped one, uses your whole range. A new `auto` container then fails with `not enough unused IDs in user namespace`. Start `auto` containers first, or remove the other container.
 > - `{{json .HostConfig.IDMappings}}` prints `null` for the default map. That is normal: the container uses the whole namespace.

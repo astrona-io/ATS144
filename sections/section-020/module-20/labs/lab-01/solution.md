@@ -20,23 +20,9 @@ podman ps -a
 
 No container exists yet, so every check fails at this point.
 
-## Step 2: run cargo-144 with keep-id (check `cargo-keep-id`)
+## Step 2: run beacon-144 in an automatic user namespace (check `beacon-auto`)
 
-`--userns=keep-id` maps your own UID to the same UID in the container and runs the command as that user:
-
-```sh
-podman run --name cargo-144 --userns=keep-id \
-  -v ~/cargo-144:/data:Z docker.io/library/busybox:1.37.0 \
-  sh -c 'id -u > /data/id.txt'
-cat ~/cargo-144/id.txt
-ls -ln ~/cargo-144/id.txt
-```
-
-The file holds your UID, `1001` for `student`, and `ls -ln` shows that UID as the owner. The container user and the host user are the same. The check `cargo-keep-id` passes.
-
-## Step 3: run beacon-144 in an automatic user namespace (check `beacon-auto`)
-
-`--userns=auto:size=4096` asks Podman for a free block of 4096 IDs from your subordinate range:
+Start the `auto` container first. `--userns=auto:size=4096` asks Podman for a block of 4096 IDs from your subordinate range that no other container's own map uses. A container made with `keep-id` or `nomap`, even a stopped one, uses the whole range, and `auto` then fails with `not enough unused IDs in user namespace`:
 
 ```sh
 podman run -d --name beacon-144 --userns=auto:size=4096 \
@@ -49,6 +35,20 @@ podman inspect beacon-144 --format '{{json .HostConfig.IDMappings}}'
 ```
 
 Container UID 0 maps to ID 1 of your namespace, which is the first subordinate UID, not your own UID. The check `beacon-auto` passes.
+
+## Step 3: run cargo-144 with keep-id (check `cargo-keep-id`)
+
+`--userns=keep-id` maps your own UID to the same UID in the container and runs the command as that user:
+
+```sh
+podman run --name cargo-144 --userns=keep-id \
+  -v ~/cargo-144:/data:Z docker.io/library/busybox:1.37.0 \
+  sh -c 'id -u > /data/id.txt'
+cat ~/cargo-144/id.txt
+ls -ln ~/cargo-144/id.txt
+```
+
+The file holds your UID, `1001` for `student`, and `ls -ln` shows that UID as the owner. The container user and the host user are the same. The check `cargo-keep-id` passes.
 
 ## Step 4: run probe-144 with nomap (check `probe-nomap`)
 
