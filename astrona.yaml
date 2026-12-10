@@ -396,5 +396,5 @@ modules:
   - type: quiz
     title: Final Domain Quiz
     path: sections/final-domain-quiz.yaml
-    question_count: 14
+    question_count: 18
     pass_score: 70

@@ -49,6 +49,25 @@ questions:
     explanation: Correct.
   correct_option: c
   explanation: podman top <c> user huser prints both views.
+- id: ats144-final-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Compare the container user and the host user.
+  source_readings:
+  - sections/section-010/module-10/course-020-container-root-maps-to-you.md
+  prompt: '`podman top web user huser` prints `root 1001`. How do you get the account name of 1001?'
+  options:
+  - id: a
+    text: id -nu 1001
+    explanation: Correct.
+  - id: b
+    text: podman top web name
+    explanation: There is no such descriptor.
+  - id: c
+    text: whoami 1001
+    explanation: whoami takes no argument.
+  correct_option: a
+  explanation: id -nu turns a UID into an account name.
 - id: ats144-final-q04
   type: single_choice
   difficulty: beginner
@@ -68,6 +87,25 @@ questions:
     explanation: Host root is not in the map.
   correct_option: b
   explanation: IDs outside the map show up as the overflow ID 65534.
+- id: ats144-final-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the blast radius of rootless containers.
+  source_readings:
+  - sections/section-010/module-10/course-030-smaller-blast-radius.md
+  prompt: Why does a rootless container limit the damage of a container escape?
+  options:
+  - id: a
+    text: Rootless containers cannot run any root process.
+    explanation: Root inside works and maps to you.
+  - id: b
+    text: Rootless containers have no network.
+    explanation: pasta gives them a network.
+  - id: c
+    text: The escaped process has only the rights of the user who started the container.
+    explanation: Correct.
+  correct_option: c
+  explanation: Container root maps to your user, so an escape never becomes host root.
 - id: ats144-final-q06
   type: single_choice
   difficulty: beginner
@@ -87,6 +125,25 @@ questions:
     explanation: That is in /etc/passwd.
   correct_option: a
   explanation: The fields are user, start and count.
+- id: ats144-final-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read the UID map of a user namespace.
+  source_readings:
+  - sections/section-020/module-10/course-010-subordinate-ids.md
+  prompt: With the range starting at 589824, container UID 101 maps to which host UID?
+  options:
+  - id: a
+    text: '101'
+    explanation: Container UIDs are not host UIDs.
+  - id: b
+    text: '589924'
+    explanation: 'Correct: 589824 + 101 - 1.'
+  - id: c
+    text: '589925'
+    explanation: UID 1 maps to the start of the range.
+  correct_option: b
+  explanation: Container UID N above 0 maps to start + N - 1.
 - id: ats144-final-q08
   type: single_choice
   difficulty: beginner
@@ -106,6 +163,25 @@ questions:
     explanation: Correct.
   correct_option: c
   explanation: The folder must belong to the host UID that container UID 1000 maps to.
+- id: ats144-final-q09
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Fix bind-mount file ownership.
+  source_readings:
+  - sections/section-020/module-10/course-020-volume-file-ownership.md
+  prompt: You want the files a container writes to a bind mount to belong to you on the host. Which option do you use?
+  options:
+  - id: a
+    text: --userns=keep-id
+    explanation: Correct.
+  - id: b
+    text: --user root
+    explanation: Container root already maps to you, but the image may need its own user.
+  - id: c
+    text: --privileged
+    explanation: This does not change the UID map.
+  correct_option: a
+  explanation: keep-id maps your UID into the container under the same or a chosen number.
 - id: ats144-final-q10
   type: single_choice
   difficulty: beginner
