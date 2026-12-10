@@ -14,9 +14,12 @@ Podman Fundamentals is an Astrona course, not a certification exam. It gives you
 
 When you finish this part of the course, Rootless Containers, you will be able to:
 
-- Explain what rootless means and show it with `podman top`.
-- Explain user namespaces, `/etc/subuid` and `/etc/subgid`, and use `podman unshare` to fix a bind mount permission error.
+- Explain what rootless means, show it with `podman top`, and tell when a job still needs rootful Podman.
+- Explain user namespaces, `/etc/subuid` and `/etc/subgid`, fix a bind mount permission error, and choose a user namespace mode with `podman unshare` and `--userns`.
 - Know the limits of rootless containers, such as ports below 1024, and publish a service on a high port with pasta.
+- Delegate cgroup controllers and set resource limits on a rootless container.
+- Lock a container down with capabilities, a read-only root filesystem, no-new-privileges, seccomp and SELinux.
+- Find and fix the most common rootless errors.
 
 The modules of the course follow these goals, in the same order.
 

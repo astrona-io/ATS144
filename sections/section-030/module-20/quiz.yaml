@@ -1,0 +1,130 @@
+# Knowledge check for module 20 of section 030. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats144-030-02
+course_id: ATS144
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-030/module-20
+  title: Rootless Networking
+placement:
+  position: after
+  reading: sections/section-030/module-20/course-100-summary.md
+questions:
+- id: ats144-030-02-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain how a rootless container reaches DNS with pasta.
+  source_readings:
+  - sections/section-030/module-20/course-010-pasta-for-one-container.md
+  prompt: A rootless container on the default network has `nameserver 169.254.1.1` in /etc/resolv.conf. Who answers on that address?
+  options:
+  - id: a
+    text: pasta, which sends the query on to the DNS server of the host.
+    explanation: Correct.
+  - id: b
+    text: A DNS server inside the container image.
+    explanation: The image has no DNS server.
+  - id: c
+    text: The aardvark-dns service of root.
+    explanation: pasta forwards DNS for the default network, from --dns-forward.
+  correct_option: a
+  explanation: Podman starts pasta with --dns-forward 169.254.1.1.
+- id: ats144-030-02-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how a rootless container reaches the host with pasta.
+  source_readings:
+  - sections/section-030/module-20/course-010-pasta-for-one-container.md
+  prompt: A service listens on port 9000 of the host. Which address reaches it from a rootless container on the default network, with no extra options?
+  options:
+  - id: a
+    text: The host's own IP address.
+    explanation: pasta copied that address into the container, so it reaches the container.
+  - id: b
+    text: 169.254.1.2
+    explanation: Correct.
+  - id: c
+    text: 127.0.0.1
+    explanation: That is the container's own loopback.
+  correct_option: b
+  explanation: Podman starts pasta with --map-guest-addr 169.254.1.2.
+- id: ats144-030-02-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Change pasta options for one container.
+  source_readings:
+  - sections/section-030/module-20/course-010-pasta-for-one-container.md
+  prompt: How do you pass the pasta option `--map-gw` to one container only?
+  options:
+  - id: a
+    text: podman run --network pasta:--map-gw ...
+    explanation: Correct.
+  - id: b
+    text: podman run --map-gw ...
+    explanation: podman run has no such option.
+  - id: c
+    text: Add pasta_options to containers.conf.
+    explanation: That changes every container of your user.
+  correct_option: a
+  explanation: Options after `pasta:` are passed to the pasta process of that container.
+- id: ats144-030-02-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain the rootless network namespace.
+  source_readings:
+  - sections/section-030/module-20/course-020-networks-you-create.md
+  prompt: Where is the bridge of a network that student created with `podman network create`?
+  options:
+  - id: a
+    text: On the host, visible with `ip addr`.
+    explanation: A normal user cannot create a bridge on the host.
+  - id: b
+    text: In the rootless network namespace, visible with `podman unshare --rootless-netns ip addr`.
+    explanation: Correct.
+  - id: c
+    text: Inside each container.
+    explanation: The containers connect to the bridge; it is not inside them.
+  correct_option: b
+  explanation: Rootless Podman keeps one network namespace per user for the networks it creates.
+- id: ats144-030-02-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain how rootlessport forwards ports.
+  source_readings:
+  - sections/section-030/module-20/course-020-networks-you-create.md
+  prompt: Which program forwards a published port of a rootless container on a network you created, by default?
+  options:
+  - id: a
+    text: rootlessport
+    explanation: Correct.
+  - id: b
+    text: conmon
+    explanation: conmon watches the container process.
+  - id: c
+    text: iptables rules of root
+    explanation: A rootless user cannot add firewall rules on the host.
+  correct_option: a
+  explanation: rootless_port_forwarder defaults to rootlessport, a user-space proxy.
+- id: ats144-030-02-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise the error for the removed slirp4netns network mode.
+  source_readings:
+  - sections/section-030/module-20/course-020-networks-you-create.md
+  prompt: An old script runs `podman run --network slirp4netns ...` and fails in Podman 6. What is the fix for a new container?
+  options:
+  - id: a
+    text: Install the slirp4netns package.
+    explanation: Podman 6 removed support for it.
+  - id: b
+    text: Use --network pasta or leave the option out.
+    explanation: Correct.
+  - id: c
+    text: Run the script with sudo.
+    explanation: slirp4netns is gone in both modes; root adds risk and fixes nothing.
+  correct_option: b
+  explanation: pasta is the only rootless network program in Podman 6.

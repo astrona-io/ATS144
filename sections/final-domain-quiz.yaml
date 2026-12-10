@@ -49,25 +49,6 @@ questions:
     explanation: Correct.
   correct_option: c
   explanation: podman top <c> user huser prints both views.
-- id: ats144-final-q03
-  type: single_choice
-  difficulty: intermediate
-  learning_objective: Compare the container user and the host user.
-  source_readings:
-  - sections/section-010/module-10/course-020-container-root-maps-to-you.md
-  prompt: '`podman top web user huser` prints `root 1001`. How do you get the account name of 1001?'
-  options:
-  - id: a
-    text: id -nu 1001
-    explanation: Correct.
-  - id: b
-    text: podman top web name
-    explanation: There is no such descriptor.
-  - id: c
-    text: whoami 1001
-    explanation: whoami takes no argument.
-  correct_option: a
-  explanation: id -nu turns a UID into an account name.
 - id: ats144-final-q04
   type: single_choice
   difficulty: beginner
@@ -87,31 +68,12 @@ questions:
     explanation: Host root is not in the map.
   correct_option: b
   explanation: IDs outside the map show up as the overflow ID 65534.
-- id: ats144-final-q05
-  type: single_choice
-  difficulty: intermediate
-  learning_objective: Explain the blast radius of rootless containers.
-  source_readings:
-  - sections/section-010/module-10/course-030-smaller-blast-radius.md
-  prompt: Why does a rootless container limit the damage of a container escape?
-  options:
-  - id: a
-    text: Rootless containers cannot run any root process.
-    explanation: Root inside works and maps to you.
-  - id: b
-    text: Rootless containers have no network.
-    explanation: pasta gives them a network.
-  - id: c
-    text: The escaped process has only the rights of the user who started the container.
-    explanation: Correct.
-  correct_option: c
-  explanation: Container root maps to your user, so an escape never becomes host root.
 - id: ats144-final-q06
   type: single_choice
   difficulty: beginner
   learning_objective: Read /etc/subuid and /etc/subgid.
   source_readings:
-  - sections/section-010/module-20/course-010-subordinate-ids.md
+  - sections/section-020/module-10/course-010-subordinate-ids.md
   prompt: In `student:589824:65536`, what is 65536?
   options:
   - id: a
@@ -125,31 +87,12 @@ questions:
     explanation: That is in /etc/passwd.
   correct_option: a
   explanation: The fields are user, start and count.
-- id: ats144-final-q07
-  type: single_choice
-  difficulty: intermediate
-  learning_objective: Read the UID map of a user namespace.
-  source_readings:
-  - sections/section-010/module-20/course-010-subordinate-ids.md
-  prompt: With the range starting at 589824, container UID 101 maps to which host UID?
-  options:
-  - id: a
-    text: '101'
-    explanation: Container UIDs are not host UIDs.
-  - id: b
-    text: '589924'
-    explanation: 'Correct: 589824 + 101 - 1.'
-  - id: c
-    text: '589925'
-    explanation: UID 1 maps to the start of the range.
-  correct_option: b
-  explanation: Container UID N above 0 maps to start + N - 1.
 - id: ats144-final-q08
   type: single_choice
   difficulty: beginner
   learning_objective: Fix bind-mount file ownership.
   source_readings:
-  - sections/section-010/module-20/course-020-volume-file-ownership.md
+  - sections/section-020/module-10/course-020-volume-file-ownership.md
   prompt: Which is the right fix for Permission denied on a bind-mounted folder for a container running as 1000:1000?
   options:
   - id: a
@@ -163,31 +106,12 @@ questions:
     explanation: Correct.
   correct_option: c
   explanation: The folder must belong to the host UID that container UID 1000 maps to.
-- id: ats144-final-q09
-  type: single_choice
-  difficulty: intermediate
-  learning_objective: Fix bind-mount file ownership.
-  source_readings:
-  - sections/section-010/module-20/course-020-volume-file-ownership.md
-  prompt: You want the files a container writes to a bind mount to belong to you on the host. Which option do you use?
-  options:
-  - id: a
-    text: --userns=keep-id
-    explanation: Correct.
-  - id: b
-    text: --user root
-    explanation: Container root already maps to you, but the image may need its own user.
-  - id: c
-    text: --privileged
-    explanation: This does not change the UID map.
-  correct_option: a
-  explanation: keep-id maps your UID into the container under the same or a chosen number.
 - id: ats144-final-q10
   type: single_choice
   difficulty: beginner
   learning_objective: Explain the rootless port limit.
   source_readings:
-  - sections/section-010/module-30/course-010-low-ports.md
+  - sections/section-030/module-10/course-010-low-ports.md
   prompt: Which kernel setting holds the lowest port that a normal user may open?
   options:
   - id: a
@@ -206,7 +130,7 @@ questions:
   difficulty: beginner
   learning_objective: Publish a rootless port above 1024.
   source_readings:
-  - sections/section-010/module-30/course-010-low-ports.md
+  - sections/section-030/module-10/course-010-low-ports.md
   prompt: Which command publishes a rootless nginx so that http://localhost:8080 answers?
   options:
   - id: a
@@ -225,7 +149,7 @@ questions:
   difficulty: beginner
   learning_objective: Find rootless storage.
   source_readings:
-  - sections/section-010/module-30/course-020-network-and-storage.md
+  - sections/section-030/module-10/course-020-network-and-storage.md
   prompt: How do you remove all images and containers of your rootless store, including files of spare UIDs?
   options:
   - id: a
@@ -239,3 +163,118 @@ questions:
     explanation: That empties root's store.
   correct_option: a
   explanation: podman system reset removes everything in your store safely.
+- id: ats144-final-q13
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Tell rootful and rootless Podman apart.
+  source_readings:
+  - sections/section-010/module-10/course-040-rootful-or-rootless.md
+  prompt: You started a container with `sudo podman run`, but `podman ps` does not list it. Why?
+  options:
+  - id: a
+    text: Rootful and rootless Podman keep separate container stores.
+    explanation: Correct.
+  - id: b
+    text: The container stopped at once.
+    explanation: podman ps would not list it either way, because it is in root's store.
+  - id: c
+    text: podman ps needs --all for rootful containers.
+    explanation: No option of rootless podman ps shows root's store.
+  correct_option: a
+  explanation: Use sudo podman ps to list the containers of rootful Podman.
+- id: ats144-final-q14
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Choose a user namespace mode with --userns.
+  source_readings:
+  - sections/section-020/module-20/course-020-userns-modes.md
+  prompt: A container must write files to a bind mount that belong to your own UID, and run its command as that UID. Which option fits?
+  options:
+  - id: a
+    text: --userns=keep-id
+    explanation: Correct.
+  - id: b
+    text: --userns=nomap
+    explanation: nomap leaves your UID out of the namespace.
+  - id: c
+    text: --userns=auto
+    explanation: auto gives the container its own spare IDs.
+  correct_option: a
+  explanation: keep-id maps your UID to the same UID inside the container.
+- id: ats144-final-q15
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise the error for the removed slirp4netns network mode.
+  source_readings:
+  - sections/section-030/module-20/course-020-networks-you-create.md
+  prompt: An old script runs `podman run --network slirp4netns ...` and fails. What do you change?
+  options:
+  - id: a
+    text: Use --network=pasta.
+    explanation: Correct.
+  - id: b
+    text: Install slirp4netns.
+    explanation: Podman removed support for it.
+  - id: c
+    text: Run the script with sudo.
+    explanation: Rootful Podman is not the fix for a removed network mode.
+  correct_option: a
+  explanation: pasta is the only rootless network program.
+- id: ats144-final-q16
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Delegate more controllers with a systemd drop-in file.
+  source_readings:
+  - sections/section-030/module-30/course-020-delegate-more-controllers.md
+  prompt: A rootless container with `--cpuset-cpus 0` fails because `cpuset` is not available. Where does the fix go?
+  options:
+  - id: a
+    text: In a drop-in for user@.service in /etc/systemd/system/user@.service.d/, followed by systemctl daemon-reload.
+    explanation: Correct.
+  - id: b
+    text: In ~/.config/containers/containers.conf.
+    explanation: Podman cannot use a controller that systemd does not delegate.
+  - id: c
+    text: In /etc/subuid.
+    explanation: That file holds subordinate IDs, not controllers.
+  correct_option: a
+  explanation: The Delegate= setting of user@.service decides the controllers of each user session.
+- id: ats144-final-q17
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Drop every capability a container does not need.
+  source_readings:
+  - sections/section-030/module-40/course-010-capabilities.md
+  - sections/section-030/module-40/course-020-read-only-and-no-new-privileges.md
+  prompt: Which options give nginx only the capabilities it needs and a read-only root filesystem that it can still run on?
+  options:
+  - id: a
+    text: --cap-drop=all --cap-add=CHOWN,SETGID,SETUID,NET_BIND_SERVICE --read-only --tmpfs /var/cache/nginx
+    explanation: Correct.
+  - id: b
+    text: --cap-add=CHOWN,SETGID,SETUID,NET_BIND_SERVICE --read-only
+    explanation: The defaults stay, and nginx cannot write its cache.
+  - id: c
+    text: --privileged --read-only
+    explanation: --privileged gives every capability.
+  correct_option: a
+  explanation: Drop all, add back four, and give the cache folder a tmpfs.
+- id: ats144-final-q18
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Add a subordinate range and apply it.
+  source_readings:
+  - sections/section-030/module-50/course-010-missing-subordinate-ids.md
+  prompt: After `sudo usermod --add-subuids ... --add-subgids ... scotty`, which command makes the rootless Podman of scotty use the new range?
+  options:
+  - id: a
+    text: podman system migrate, run as scotty
+    explanation: Correct.
+  - id: b
+    text: sudo podman system migrate
+    explanation: That acts on root's Podman, not on scotty's.
+  - id: c
+    text: podman unshare, run as scotty
+    explanation: It enters the old namespace.
+  correct_option: a
+  explanation: migrate restarts the user namespace of that user with the new files.

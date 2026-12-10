@@ -166,3 +166,41 @@ questions:
     explanation: SELinux is another layer of protection.
   correct_option: b
   explanation: An escape gets your rights, so your own files are still at risk.
+- id: ats144-010-01-q09
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Name jobs that still need a rootful Podman.
+  source_readings:
+  - sections/section-010/module-10/course-040-rootful-or-rootless.md
+  prompt: As student, `podman container checkpoint probe` fails. What does Podman print?
+  options:
+  - id: a
+    text: "Error: checkpointing a container requires root"
+    explanation: Correct.
+  - id: b
+    text: "Error: no such container"
+    explanation: The container exists; the job needs root.
+  - id: c
+    text: "Error: checkpoint is only supported on cgroups v1"
+    explanation: Podman refuses because of the user, not the cgroup version.
+  correct_option: a
+  explanation: Checkpoint and restore save the memory of a container, and Podman allows them only as root.
+- id: ats144-010-01-q10
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Tell the store of rootful Podman from the store of a user.
+  source_readings:
+  - sections/section-010/module-10/course-040-rootful-or-rootless.md
+  prompt: A container started with `sudo podman run` does not show up in `podman ps` as student. Why?
+  options:
+  - id: a
+    text: Rootful Podman hides its containers from every user.
+    explanation: Root sees them with `sudo podman ps`.
+  - id: b
+    text: Rootful and rootless Podman keep separate stores, and `podman ps` lists only the store of student.
+    explanation: Correct.
+  - id: c
+    text: The container has stopped.
+    explanation: A stopped container still shows in `podman ps -a` of its own store.
+  correct_option: b
+  explanation: Root keeps its store in /var/lib/containers/storage and student in ~/.local/share/containers/storage.

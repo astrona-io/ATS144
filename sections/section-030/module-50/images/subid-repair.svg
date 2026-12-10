@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 280" width="860" height="280" role="img" aria-labelledby="title desc">
+  <title id="title">Repairing a user without subordinate IDs</title>
+  <desc id="desc">Before the repair, the uid_map of scotty has one line, 0 to the user's own UID with size 1, and Podman warns about a single mapping. usermod adds the range 2000000 to 2065535 to /etc/subuid and /etc/subgid. After podman system migrate the uid_map has two lines: 0 to the user's own UID, and 1 to 2000000 with size 65536.</desc>
+  <style>
+    .bad { fill: #fde8e8; stroke: #c53030; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .step { fill: #e6f0fb; stroke: #2b6cb0; }
+    .bad, .ok, .step { stroke-width: 1.5; }
+    .arrow { stroke: #5b6472; stroke-width: 1.8; fill: none; marker-end: url(#head); }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+  </style>
+  <defs>
+    <marker id="head" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#5b6472"/>
+    </marker>
+  </defs>
+  <text class="label" x="30" y="40">BEFORE</text>
+  <rect class="bad" x="30" y="55" width="230" height="110" rx="8"/>
+  <text class="code" x="46" y="82">uid_map of scotty</text>
+  <text class="code" x="46" y="108">0  UID  1</text>
+  <text class="code" x="46" y="140">single mapping</text>
+  <path class="arrow" d="M268,110 L318,110"/>
+  <rect class="step" x="325" y="55" width="220" height="50" rx="8"/>
+  <text class="code" x="340" y="85">usermod --add-subuids</text>
+  <rect class="step" x="325" y="120" width="220" height="45" rx="8"/>
+  <text class="code" x="340" y="148">podman system migrate</text>
+  <path class="arrow" d="M553,110 L603,110"/>
+  <text class="label" x="610" y="40">AFTER</text>
+  <rect class="ok" x="610" y="55" width="220" height="110" rx="8"/>
+  <text class="code" x="626" y="82">uid_map of scotty</text>
+  <text class="code" x="626" y="108">0  UID      1</text>
+  <text class="code" x="626" y="132">1  2000000  65536</text>
+  <text class="code" x="30" y="215">/etc/subuid  scotty:2000000:65536</text>
+  <text class="code" x="30" y="240">/etc/subgid  scotty:2000000:65536</text>
+</svg>

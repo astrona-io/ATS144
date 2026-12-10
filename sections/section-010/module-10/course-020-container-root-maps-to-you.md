@@ -73,7 +73,7 @@ When the kernel checks a permission on the host, such as opening a file, it uses
 
 ![Diagram: inside the container, root and the nginx user; outside on the host, root maps to student and nginx maps to a high spare UID](images/root-maps-to-you.svg)
 
-The next module explains where the range of spare UIDs comes from and how to read the map. For now it is enough to know that container root is you, and every other container user is a UID that no real account owns.
+The files `/etc/subuid` and `/etc/subgid` set that range of spare IDs for each user. For now it is enough to know that container root is you, and every other container user is a UID that no real account owns.
 
 ## Clean up
 

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 300" width="860" height="300" role="img" aria-labelledby="title desc">
+  <title id="title">A drop-in file adds controllers</title>
+  <desc id="desc">The file /etc/systemd/system/user@.service.d/delegate.conf sets Delegate=cpu cpuset io memory pids. After systemctl daemon-reload, user@1001.service and the cgroup of a container inside it can use cpu, cpuset, io, memory and pids.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-dasharray: 6 5; }
+    .blue { fill: #e6f0fb; stroke: #2b6cb0; }
+    .box, .ok, .ask, .drop, .blue { stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+    .small { font-size: 12px; fill: #52606d; }
+    .line { fill: none; stroke: #7b8494; stroke-width: 1.5; }
+  </style>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path fill="#7b8494" d="M0 0 L10 5 L0 10 z"/></marker>
+  </defs>
+  <rect class="box" x="30" y="30" width="330" height="56" rx="8"/>
+  <text class="code" x="46" y="54">user@.service.d/delegate.conf</text>
+  <text class="small" x="46" y="74">Delegate=cpu cpuset io memory pids</text>
+  <rect class="ok" x="420" y="30" width="260" height="56" rx="8"/>
+  <text class="code" x="436" y="63">sudo systemctl daemon-reload</text>
+  <path class="line" d="M195 86 L195 116" marker-end="url(#arrow)"/>
+  <rect class="blue" x="30" y="120" width="330" height="56" rx="8"/>
+  <text class="code" x="46" y="144">user@1001.service</text>
+  <text class="small" x="46" y="164">the unit list plus the drop-in list</text>
+  <rect class="ok" x="420" y="120" width="260" height="56" rx="8"/>
+  <text class="code" x="436" y="153">cpu cpuset io memory pids</text>
+  <path class="line" d="M195 176 L195 206" marker-end="url(#arrow)"/>
+  <rect class="ask" x="30" y="210" width="330" height="56" rx="8"/>
+  <text class="code" x="46" y="234">container cgroup</text>
+  <text class="small" x="46" y="254">--cpuset-cpus 0 works</text>
+  <rect class="ok" x="420" y="210" width="260" height="56" rx="8"/>
+  <text class="code" x="436" y="243">cpu cpuset io memory pids</text>
+</svg>
