@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 360" width="860" height="360" role="img" aria-labelledby="title desc">
+  <title id="title">Four user namespace modes of a rootless container</title>
+  <desc id="desc">For student, UID 1001 with the subordinate range 589824 to 655359. Default: container UID 0 maps to student 1001 and UIDs 1 to 65536 to the range. keep-id: container UID 1001 maps to student, every other container UID maps to the range, so container root is 589824. auto:size=4096: container UIDs 0 to 4095 map to a free block of the range, student is not mapped. nomap: container UIDs 0 to 65535 map to the whole range, student is not mapped.</desc>
+  <style>
+    .box { fill: #f4f5f7; stroke: #5b6472; }
+    .ok { fill: #e3f5e8; stroke: #2f855a; }
+    .ask { fill: #fff7e0; stroke: #b7791f; }
+    .drop { fill: #fde8e8; stroke: #c53030; stroke-dasharray: 6 5; }
+    .box, .ok, .ask, .drop { stroke-width: 1.5; }
+    text { font-family: system-ui, -apple-system, "Segoe UI", sans-serif; font-size: 14px; fill: #1f2933; }
+    .code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 13px; }
+    .label { font-size: 13px; font-weight: 600; fill: #7b8494; }
+  </style>
+  <text class="label" x="30" y="30">MODE</text>
+  <text class="label" x="260" y="30">STUDENT 1001</text>
+  <text class="label" x="475" y="30">SUBORDINATE RANGE 589824 .. 655359</text>
+  <rect class="box" x="30" y="48" width="215" height="56" rx="8"/>
+  <text class="code" x="42" y="81">default (no --userns)</text>
+  <rect class="ok" x="260" y="48" width="195" height="56" rx="8"/>
+  <text class="code" x="276" y="81">container 0</text>
+  <rect class="ask" x="475" y="48" width="355" height="56" rx="8"/>
+  <text class="code" x="491" y="81">container 1 .. 65536</text>
+  <rect class="box" x="30" y="124" width="215" height="56" rx="8"/>
+  <text class="code" x="42" y="157">--userns=keep-id</text>
+  <rect class="ok" x="260" y="124" width="195" height="56" rx="8"/>
+  <text class="code" x="276" y="157">container 1001</text>
+  <rect class="ask" x="475" y="124" width="355" height="56" rx="8"/>
+  <text class="code" x="491" y="157">container 0 .. 1000, 1002 ..</text>
+  <rect class="box" x="30" y="200" width="215" height="56" rx="8"/>
+  <text class="code" x="42" y="233">--userns=auto:size=4096</text>
+  <rect class="drop" x="260" y="200" width="195" height="56" rx="8"/>
+  <text class="code" x="276" y="233">not mapped</text>
+  <rect class="ask" x="475" y="200" width="355" height="56" rx="8"/>
+  <text class="code" x="491" y="233">container 0 .. 4095 (a free block)</text>
+  <rect class="box" x="30" y="276" width="215" height="56" rx="8"/>
+  <text class="code" x="42" y="309">--userns=nomap</text>
+  <rect class="drop" x="260" y="276" width="195" height="56" rx="8"/>
+  <text class="code" x="276" y="309">not mapped</text>
+  <rect class="ask" x="475" y="276" width="355" height="56" rx="8"/>
+  <text class="code" x="491" y="309">container 0 .. 65535</text>
+</svg>

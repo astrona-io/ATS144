@@ -1,0 +1,150 @@
+# Knowledge check for module 40 of section 030. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats144-030-04
+course_id: ATS144
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-030/module-40
+  title: Locking Down A Container
+placement:
+  position: after
+  reading: sections/section-030/module-40/course-100-summary.md
+questions:
+- id: ats144-030-04-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Read the capabilities of a container.
+  source_readings:
+  - sections/section-030/module-40/course-010-capabilities.md
+  prompt: Which command lists the capabilities of the running container bridge?
+  options:
+  - id: a
+    text: "podman inspect bridge --format '{{.EffectiveCaps}}'"
+    explanation: Correct.
+  - id: b
+    text: podman logs bridge
+    explanation: The log shows output of the program, not its rights.
+  - id: c
+    text: podman ps --format '{{.Caps}}'
+    explanation: podman ps has no such field.
+  correct_option: a
+  explanation: podman top bridge capeff shows the same for each process.
+- id: ats144-030-04-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Drop every capability a container does not need.
+  source_readings:
+  - sections/section-030/module-40/course-010-capabilities.md
+  prompt: 'nginx started with `--cap-drop=all` logs `chown("/var/cache/nginx/client_temp", 101) failed (1: Operation not permitted)`. Which capability is missing first?'
+  options:
+  - id: a
+    text: CHOWN
+    explanation: Correct.
+  - id: b
+    text: SYS_ADMIN
+    explanation: nginx does not need it, and it is not a default capability.
+  - id: c
+    text: KILL
+    explanation: KILL allows signals to other processes.
+  correct_option: a
+  explanation: The failed call is chown, which needs the CHOWN capability.
+- id: ats144-030-04-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Drop every capability a container does not need.
+  source_readings:
+  - sections/section-030/module-40/course-010-capabilities.md
+  prompt: What does `--cap-add=NET_BIND_SERVICE` alone, without `--cap-drop`, do?
+  options:
+  - id: a
+    text: It keeps only NET_BIND_SERVICE.
+    explanation: Without --cap-drop=all the defaults stay.
+  - id: b
+    text: It adds NET_BIND_SERVICE to the default list, which already has it.
+    explanation: Correct.
+  - id: c
+    text: It fails with an error.
+    explanation: Adding a capability that is already there is allowed.
+  correct_option: b
+  explanation: Use --cap-drop=all first to replace the defaults.
+- id: ats144-030-04-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Run a container with a read-only root filesystem.
+  source_readings:
+  - sections/section-030/module-40/course-020-read-only-and-no-new-privileges.md
+  prompt: 'nginx with `--read-only` fails with `mkdir() "/var/cache/nginx/client_temp" failed (30: Read-only file system)`. What is the fix?'
+  options:
+  - id: a
+    text: Add --tmpfs /var/cache/nginx.
+    explanation: Correct.
+  - id: b
+    text: Add --cap-add=DAC_OVERRIDE.
+    explanation: No capability allows writing to a read-only filesystem.
+  - id: c
+    text: Add --read-only-tmpfs=false.
+    explanation: That removes the tmpfs on /run and /tmp too.
+  correct_option: a
+  explanation: A tmpfs gives the program one writable folder in memory.
+- id: ats144-030-04-q05
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Turn on no-new-privileges and read the flag.
+  source_readings:
+  - sections/section-030/module-40/course-020-read-only-and-no-new-privileges.md
+  prompt: Which line in /proc/1/status of a container shows that no-new-privileges is on?
+  options:
+  - id: a
+    text: "NoNewPrivs: 1"
+    explanation: Correct.
+  - id: b
+    text: "Seccomp: 2"
+    explanation: That shows the seccomp filter.
+  - id: c
+    text: "CapEff: 0000000000000000"
+    explanation: That shows that the process has no capabilities.
+  correct_option: a
+  explanation: The kernel keeps the flag for every child process.
+- id: ats144-030-04-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Check the seccomp filter and SELinux label of a container.
+  source_readings:
+  - sections/section-030/module-40/course-030-seccomp-and-selinux.md
+  prompt: A container runs with the SELinux type spc_t. Which option most likely started it?
+  options:
+  - id: a
+    text: --security-opt label=disable
+    explanation: Correct.
+  - id: b
+    text: --security-opt no-new-privileges
+    explanation: That does not change the SELinux label.
+  - id: c
+    text: --read-only
+    explanation: That does not change the SELinux label.
+  correct_option: a
+  explanation: label=disable and --privileged run the container process unconfined, as spc_t.
+- id: ats144-030-04-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Explain what --privileged turns off.
+  source_readings:
+  - sections/section-030/module-40/course-010-capabilities.md
+  - sections/section-030/module-40/course-030-seccomp-and-selinux.md
+  prompt: What does `--privileged` do to a rootless container?
+  options:
+  - id: a
+    text: It makes the container run as host root.
+    explanation: A rootless container never gets more than your user.
+  - id: b
+    text: It gives every capability and turns off the seccomp filter and SELinux separation.
+    explanation: Correct.
+  - id: c
+    text: Nothing; it works only for rootful containers.
+    explanation: It removes the protective layers in both modes.
+  correct_option: b
+  explanation: The container still has only your rights on the host, but the layers that protect you are gone.

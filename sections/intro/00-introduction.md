@@ -1,6 +1,6 @@
 # Introduction
 
-Welcome to Podman Fundamentals: Rootless Containers. This part of Podman Fundamentals explains rootless containers: how Podman runs them as a normal user, how user namespaces map user IDs, and what a rootless container cannot do. Podman is a free, open source tool that runs containers on Linux, macOS and Windows. It needs no background service and no administrator rights, and that is what this course keeps coming back to.
+Welcome to Podman Fundamentals: Rootless Containers. This part of Podman Fundamentals explains rootless containers: how Podman runs them as a normal user, how user namespaces map user IDs, what a rootless container cannot do, and how to secure and troubleshoot one. Podman is a free, open source tool that runs containers on Linux, macOS and Windows. It needs no background service and no administrator rights, and that is what this course keeps coming back to.
 
 Before the technical part starts, take a few minutes to read the short pages of this introduction. They explain what you will learn, what you need on your computer and how the course is made.
 

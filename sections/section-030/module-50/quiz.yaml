@@ -1,0 +1,149 @@
+# Knowledge check for module 50 of section 030. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats144-030-05
+course_id: ATS144
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-030/module-50
+  title: Troubleshoot Rootless Errors
+placement:
+  position: after
+  reading: sections/section-030/module-50/course-100-summary.md
+questions:
+- id: ats144-030-05-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Recognise the errors of a user without subordinate IDs.
+  source_readings:
+  - sections/section-030/module-50/course-010-missing-subordinate-ids.md
+  prompt: Every Podman command of a user prints `Using rootless single mapping into the namespace`. What is the most likely cause?
+  options:
+  - id: a
+    text: The user has no line in /etc/subuid and /etc/subgid.
+    explanation: Correct.
+  - id: b
+    text: SELinux is in permissive mode.
+    explanation: SELinux does not change the user namespace map.
+  - id: c
+    text: The user has no lingering turned on.
+    explanation: Lingering affects the systemd session, not the ID map.
+  correct_option: a
+  explanation: Without a range, Podman can map only the user's own UID.
+- id: ats144-030-05-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Add a subordinate range and apply it.
+  source_readings:
+  - sections/section-030/module-50/course-010-missing-subordinate-ids.md
+  prompt: You added a range for scotty with usermod, but `podman unshare cat /proc/self/uid_map` as scotty still prints one line. What is missing?
+  options:
+  - id: a
+    text: Run podman system migrate as scotty.
+    explanation: Correct.
+  - id: b
+    text: Reboot the machine.
+    explanation: A reboot works too, but it is not needed.
+  - id: c
+    text: Run podman system reset as scotty.
+    explanation: That deletes all containers and images of the user.
+  correct_option: a
+  explanation: The running user namespace keeps the old map until migrate restarts it.
+- id: ats144-030-05-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Add a subordinate range and apply it.
+  source_readings:
+  - sections/section-030/module-50/course-010-missing-subordinate-ids.md
+  prompt: Which pull error points to a missing or too small subordinate range?
+  options:
+  - id: a
+    text: potentially insufficient UIDs or GIDs available in user namespace
+    explanation: Correct.
+  - id: b
+    text: manifest unknown
+    explanation: That means the tag does not exist in the registry.
+  - id: c
+    text: Address already in use
+    explanation: That is a port error.
+  correct_option: a
+  explanation: The image has files of a UID that the namespace cannot map.
+- id: ats144-030-05-q04
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Find out why a container stays in the state Created.
+  source_readings:
+  - sections/section-030/module-50/course-020-containers-that-do-not-start.md
+  prompt: "`podman run -d --name bridge -p 8081:80 ...` failed. Which command shows that bridge still exists?"
+  options:
+  - id: a
+    text: podman ps -a
+    explanation: Correct.
+  - id: b
+    text: podman ps
+    explanation: It lists only running containers.
+  - id: c
+    text: podman images
+    explanation: It lists images, not containers.
+  correct_option: a
+  explanation: The container stays in the state Created.
+- id: ats144-030-05-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Find a container that holds a port from root's container store.
+  source_readings:
+  - sections/section-030/module-50/course-020-containers-that-do-not-start.md
+  prompt: pasta fails with `Address already in use`, and `podman ps -a` shows no other container on that port. What do you check next?
+  options:
+  - id: a
+    text: sudo podman ps and sudo ss -ltnp
+    explanation: Correct.
+  - id: b
+    text: podman system migrate
+    explanation: That applies new subordinate ranges, not ports.
+  - id: c
+    text: podman unshare cat /proc/self/uid_map
+    explanation: The ID map does not affect ports.
+  correct_option: a
+  explanation: Root's store and other programs are invisible to your podman ps.
+- id: ats144-030-05-q06
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Match common rootless errors to their fixes.
+  source_readings:
+  - sections/section-030/module-50/course-020-containers-that-do-not-start.md
+  prompt: "`podman mount web` as a normal user fails. What is the fix?"
+  options:
+  - id: a
+    text: podman unshare podman mount web
+    explanation: Correct.
+  - id: b
+    text: podman mount --rootless web
+    explanation: There is no such option.
+  - id: c
+    text: podman system migrate
+    explanation: That does not change how mount works.
+  correct_option: a
+  explanation: The store belongs to the user namespace, so the mount must happen inside it.
+- id: ats144-030-05-q07
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Match common rootless errors to their fixes.
+  source_readings:
+  - sections/section-030/module-50/course-020-containers-that-do-not-start.md
+  prompt: A container with `--cpuset-cpus=0` fails with `controller `cpuset` is not available`. What fixes it?
+  options:
+  - id: a
+    text: An administrator adds cpuset to Delegate= in a drop-in for user@.service.
+    explanation: Correct.
+  - id: b
+    text: Run podman system migrate.
+    explanation: That does not change cgroup delegation.
+  - id: c
+    text: Add --privileged.
+    explanation: Privileges in the container do not delegate host controllers.
+  correct_option: a
+  explanation: systemd hands only the delegated controllers to the user.

@@ -13,8 +13,8 @@ training:
   id: ATS144
   title: 'Podman Fundamentals: Rootless Containers'
   maturity: alpha
-  description: What rootless means, how user namespaces map container users to your own, and the limits
-    of rootless containers.
+  description: What rootless means, how user namespaces map container users to your own, and how to limit,
+    secure and troubleshoot rootless containers.
 modules:
 - id: module-intro
   title: Introduction
@@ -35,10 +35,10 @@ modules:
 - id: module-010-01
   title: What Rootless Means
   description: A rootless container runs as your user; container root maps to you, which keeps the blast
-    radius small.
+    radius small, and a few jobs still need root.
   content:
   - type: reading
-    title: Rootless Containers
+    title: What Rootless Means
     path: sections/section-010/00-introduction.md
   - type: reading
     title: What Rootless Means
@@ -77,33 +77,38 @@ modules:
     title: A Smaller Blast Radius
     path: sections/section-010/module-10/course-030-smaller-blast-radius.md
   - type: reading
+    title: Rootful Or Rootless
+    path: sections/section-010/module-10/course-040-rootful-or-rootless.md
+  - type: reading
     title: Summary
     path: sections/section-010/module-10/course-100-summary.md
   - type: quiz
     title: What Rootless Means Knowledge Check
     path: sections/section-010/module-10/quiz.yaml
-    question_count: 8
+    question_count: 10
     pass_score: 70
-- id: module-010-02
+- id: module-020-01
   title: User Namespaces
-  description: Read /etc/subuid and /etc/subgid and the UID map, use podman unshare, and fix bind-mount
-    file ownership.
+  description: Read /etc/subuid and /etc/subgid and the UID map, and fix bind-mount file ownership.
   content:
   - type: reading
     title: User Namespaces
-    path: sections/section-010/module-20/course-000.md
+    path: sections/section-020/00-introduction.md
+  - type: reading
+    title: User Namespaces
+    path: sections/section-020/module-10/course-000.md
   - type: reading
     title: Subordinate IDs
-    path: sections/section-010/module-20/course-010-subordinate-ids.md
+    path: sections/section-020/module-10/course-010-subordinate-ids.md
   - type: reading
     title: Volume File Ownership
-    path: sections/section-010/module-20/course-020-volume-file-ownership.md
+    path: sections/section-020/module-10/course-020-volume-file-ownership.md
   - type: reading
     title: Fix A Permission Error On A Bind-Mounted Folder — Task
-    path: sections/section-010/module-20/labs/lab-01/question.md
+    path: sections/section-020/module-10/labs/lab-01/question.md
   - type: lab
     title: Fix A Permission Error On A Bind-Mounted Folder
-    path: sections/section-010/module-20/labs/lab-01
+    path: sections/section-020/module-10/labs/lab-01
     difficulty: intermediate
     estimated_duration: 15m
     topic: rootless-userns
@@ -123,31 +128,80 @@ modules:
       url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
   - type: reading
     title: Fix A Permission Error On A Bind-Mounted Folder — Solution
-    path: sections/section-010/module-20/labs/lab-01/solution.md
+    path: sections/section-020/module-10/labs/lab-01/solution.md
   - type: reading
     title: Summary
-    path: sections/section-010/module-20/course-100-summary.md
+    path: sections/section-020/module-10/course-100-summary.md
   - type: quiz
     title: User Namespaces Knowledge Check
-    path: sections/section-010/module-20/quiz.yaml
+    path: sections/section-020/module-10/quiz.yaml
     question_count: 8
     pass_score: 70
-- id: module-010-03
+- id: module-020-02
+  title: Podman Unshare And User Namespace Modes
+  description: Enter the user namespace with podman unshare, and choose the keep-id, auto or nomap user
+    namespace mode with --userns.
+  content:
+  - type: reading
+    title: Podman Unshare And User Namespace Modes
+    path: sections/section-020/module-20/course-000.md
+  - type: reading
+    title: Podman Unshare
+    path: sections/section-020/module-20/course-010-podman-unshare.md
+  - type: reading
+    title: User Namespace Modes
+    path: sections/section-020/module-20/course-020-userns-modes.md
+  - type: reading
+    title: Run Containers In Three User Namespace Modes — Task
+    path: sections/section-020/module-20/labs/lab-01/question.md
+  - type: lab
+    title: Run Containers In Three User Namespace Modes
+    path: sections/section-020/module-20/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: rootless-userns-modes
+    task_kind: build
+    learning_goals:
+    - Run one rootless container each with --userns=keep-id, --userns=auto and --userns=nomap, and find the root
+      folder of a container with podman unshare and podman mount.
+    tags:
+    - podman
+    - rootless-userns-modes
+    resources:
+    - name: podman-unshare(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-unshare.1.html
+    - name: podman-run(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+  - type: reading
+    title: Run Containers In Three User Namespace Modes — Solution
+    path: sections/section-020/module-20/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-020/module-20/course-100-summary.md
+  - type: quiz
+    title: Podman Unshare And User Namespace Modes Knowledge Check
+    path: sections/section-020/module-20/quiz.yaml
+    question_count: 6
+    pass_score: 70
+- id: module-030-01
   title: Rootless Limits
   description: Ports below 1024, the pasta network and the rootless storage in your home directory.
   content:
   - type: reading
+    title: Limits And Security
+    path: sections/section-030/00-introduction.md
+  - type: reading
     title: Rootless Limits
-    path: sections/section-010/module-30/course-000.md
+    path: sections/section-030/module-10/course-000.md
   - type: reading
     title: Low Ports
-    path: sections/section-010/module-30/course-010-low-ports.md
+    path: sections/section-030/module-10/course-010-low-ports.md
   - type: reading
     title: Publish A Rootless Web Server On Port 8080 — Task
-    path: sections/section-010/module-30/labs/lab-01/question.md
+    path: sections/section-030/module-10/labs/lab-01/question.md
   - type: lab
     title: Publish A Rootless Web Server On Port 8080
-    path: sections/section-010/module-30/labs/lab-01
+    path: sections/section-030/module-10/labs/lab-01
     difficulty: intermediate
     estimated_duration: 10m
     topic: rootless-ports
@@ -165,20 +219,182 @@ modules:
       url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
   - type: reading
     title: Publish A Rootless Web Server On Port 8080 — Solution
-    path: sections/section-010/module-30/labs/lab-01/solution.md
+    path: sections/section-030/module-10/labs/lab-01/solution.md
   - type: reading
     title: Network And Storage
-    path: sections/section-010/module-30/course-020-network-and-storage.md
+    path: sections/section-030/module-10/course-020-network-and-storage.md
   - type: reading
     title: Summary
-    path: sections/section-010/module-30/course-100-summary.md
+    path: sections/section-030/module-10/course-100-summary.md
   - type: quiz
     title: Rootless Limits Knowledge Check
-    path: sections/section-010/module-30/quiz.yaml
+    path: sections/section-030/module-10/quiz.yaml
+    question_count: 7
+    pass_score: 70
+- id: module-030-02
+  title: Rootless Networking
+  description: How pasta gives one rootless container its network, and how networks you create run in the rootless network namespace.
+  content:
+  - type: reading
+    title: Rootless Networking
+    path: sections/section-030/module-20/course-000.md
+  - type: reading
+    title: pasta For One Container
+    path: sections/section-030/module-20/course-010-pasta-for-one-container.md
+  - type: reading
+    title: Networks You Create
+    path: sections/section-030/module-20/course-020-networks-you-create.md
+  - type: reading
+    title: Summary
+    path: sections/section-030/module-20/course-100-summary.md
+  - type: quiz
+    title: Rootless Networking Knowledge Check
+    path: sections/section-030/module-20/quiz.yaml
+    question_count: 6
+    pass_score: 70
+- id: module-030-03
+  title: cgroups v2 Delegation
+  description: Read the cgroup controllers systemd delegates to your user, set limits on a rootless container and delegate more controllers.
+  content:
+  - type: reading
+    title: cgroups v2 Delegation
+    path: sections/section-030/module-30/course-000.md
+  - type: reading
+    title: Controllers And Delegation
+    path: sections/section-030/module-30/course-010-controllers-and-delegation.md
+  - type: reading
+    title: Delegate More Controllers
+    path: sections/section-030/module-30/course-020-delegate-more-controllers.md
+  - type: reading
+    title: Delegate cgroup Controllers And Limit A Rootless Container — Task
+    path: sections/section-030/module-30/labs/lab-01/question.md
+  - type: lab
+    title: Delegate cgroup Controllers And Limit A Rootless Container
+    path: sections/section-030/module-30/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: rootless-cgroups
+    task_kind: build
+    learning_goals:
+    - Delegate the cpuset and io controllers to user sessions with a systemd drop-in, and run a rootless container with memory, process, CPU and cpuset limits.
+    tags:
+    - podman
+    - rootless-cgroups
+    resources:
+    - name: podman-run(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+    - name: systemd.resource-control(5)
+      url: https://www.freedesktop.org/software/systemd/man/latest/systemd.resource-control.html
+    - name: Podman troubleshooting
+      url: https://github.com/containers/podman/blob/main/troubleshooting.md
+  - type: reading
+    title: Delegate cgroup Controllers And Limit A Rootless Container — Solution
+    path: sections/section-030/module-30/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-030/module-30/course-100-summary.md
+  - type: quiz
+    title: cgroups v2 Delegation Knowledge Check
+    path: sections/section-030/module-30/quiz.yaml
+    question_count: 6
+    pass_score: 70
+- id: module-030-04
+  title: Locking Down A Container
+  description: Drop capabilities, make the root filesystem read-only, set no-new-privileges, and check the seccomp filter and SELinux label.
+  content:
+  - type: reading
+    title: Locking Down A Container
+    path: sections/section-030/module-40/course-000.md
+  - type: reading
+    title: Capabilities
+    path: sections/section-030/module-40/course-010-capabilities.md
+  - type: reading
+    title: Read-Only And No New Privileges
+    path: sections/section-030/module-40/course-020-read-only-and-no-new-privileges.md
+  - type: reading
+    title: Seccomp And SELinux
+    path: sections/section-030/module-40/course-030-seccomp-and-selinux.md
+  - type: reading
+    title: Lock Down A Rootless Web Server — Task
+    path: sections/section-030/module-40/labs/lab-01/question.md
+  - type: lab
+    title: Lock Down A Rootless Web Server
+    path: sections/section-030/module-40/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 15m
+    topic: container-hardening
+    task_kind: build
+    learning_goals:
+    - Replace an over-privileged rootless nginx container with one that keeps only the capabilities it needs, a read-only root filesystem, no-new-privileges, the default seccomp filter and its SELinux label.
+    tags:
+    - podman
+    - container-hardening
+    resources:
+    - name: podman-run(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-run.1.html
+    - name: podman-top(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-top.1.html
+    - name: containers.conf(5)
+      url: https://github.com/containers/common/blob/main/docs/containers.conf.5.md
+  - type: reading
+    title: Lock Down A Rootless Web Server — Solution
+    path: sections/section-030/module-40/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-030/module-40/course-100-summary.md
+  - type: quiz
+    title: Locking Down A Container Knowledge Check
+    path: sections/section-030/module-40/quiz.yaml
+    question_count: 7
+    pass_score: 70
+- id: module-030-05
+  title: Troubleshoot Rootless Errors
+  description: Repair a user without subordinate IDs, find why a container stays Created, and match common rootless errors to their fixes.
+  content:
+  - type: reading
+    title: Troubleshoot Rootless Errors
+    path: sections/section-030/module-50/course-000.md
+  - type: reading
+    title: Missing Subordinate IDs
+    path: sections/section-030/module-50/course-010-missing-subordinate-ids.md
+  - type: reading
+    title: Containers That Do Not Start
+    path: sections/section-030/module-50/course-020-containers-that-do-not-start.md
+  - type: reading
+    title: Troubleshoot Two Broken Rootless Set-Ups — Task
+    path: sections/section-030/module-50/labs/lab-01/question.md
+  - type: lab
+    title: Troubleshoot Two Broken Rootless Set-Ups
+    path: sections/section-030/module-50/labs/lab-01
+    difficulty: intermediate
+    estimated_duration: 20m
+    topic: rootless-troubleshooting
+    task_kind: troubleshooting
+    learning_goals:
+    - Give a user without subordinate IDs a working range, and start a rootless container whose host port is held by a container in root's store.
+    tags:
+    - podman
+    - rootless-troubleshooting
+    resources:
+    - name: podman-system-migrate(1)
+      url: https://docs.podman.io/en/latest/markdown/podman-system-migrate.1.html
+    - name: Podman troubleshooting
+      url: https://github.com/containers/podman/blob/main/troubleshooting.md
+    - name: Podman rootless tutorial
+      url: https://github.com/containers/podman/blob/main/docs/tutorials/rootless_tutorial.md
+  - type: reading
+    title: Troubleshoot Two Broken Rootless Set-Ups — Solution
+    path: sections/section-030/module-50/labs/lab-01/solution.md
+  - type: reading
+    title: Summary
+    path: sections/section-030/module-50/course-100-summary.md
+  - type: quiz
+    title: Troubleshoot Rootless Errors Knowledge Check
+    path: sections/section-030/module-50/quiz.yaml
     question_count: 7
     pass_score: 70
   - type: quiz
     title: Final Domain Quiz
     path: sections/final-domain-quiz.yaml
-    question_count: 12
+    question_count: 18
     pass_score: 70

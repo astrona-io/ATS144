@@ -1,30 +1,30 @@
-# Rootless Containers
+# What Rootless Means
 
 Most container tools started with one design: a background service that runs as root and starts every container for you. That design works, but it means that every container, and every user who can talk to the service, is close to full control of the machine. Podman takes another path. It runs containers as the normal user who starts them, with no root rights at all.
 
-This section explains how that works and where it stops. You see that a rootless container runs as your own user on the host, even when the program inside thinks it is root. You learn how Linux user namespaces map the user IDs inside a container to a range of IDs that belongs to you, and how to fix the file permission errors that this mapping can cause. Last, you meet the limits of rootless containers, such as ports below 1024, and the program that gives them their network connection.
+This section explains what that means on the host. You see that a rootless container runs as your own user, even when the program inside thinks it is root. You compare the damage a broken rootless container can do with the damage of a rootful one. Last, you learn which jobs still need root on the host and how to decide between a rootless and a rootful Podman.
 
 ## What you will learn
 
-The section moves from the idea to the details:
+The section moves from the idea to the decision:
 
-- **What Rootless Means.** A rootless container runs as your user on the host. Root inside the container is your own user outside, which keeps the damage small when something goes wrong.
-- **User Namespaces.** `/etc/subuid` and `/etc/subgid` give each user a range of IDs. Podman maps container IDs into that range, and `podman unshare` lets you see and change files the way the container sees them.
-- **Rootless Limits.** A normal user cannot open ports below 1024 by default. pasta connects rootless containers to the network, and your images live in your home directory.
+- **Runs As Your User.** A rootless container is a set of processes that your own user owns, and its images live in your home directory.
+- **Container Root Maps To You.** A user namespace maps root inside the container to your own user ID on the host.
+- **A Smaller Blast Radius.** A process that escapes from a rootless container gets only your rights.
+- **Rootful Or Rootless.** Some jobs, such as checkpointing a container, still need root, and rootful and rootless Podman keep separate stores.
 
 ## How this section works
 
-Each module has its own playground: a private Fedora Linux virtual machine with SELinux turned on and Podman installed, where you work as the normal user `student`. Start it from the first page of the module and keep it running while you read, because every page has commands to try.
+The module has its own playground: a private Fedora Linux virtual machine with SELinux turned on and Podman installed, where you work as the normal user `student`. Start it from the first page of the module and keep it running while you read, because every page has commands to try.
 
-When a page teaches a skill you can be graded on, a lab comes right after it. A lab gives you a short task on a fresh machine and checks your result. Each module ends with a summary and a short quiz.
+When a page teaches a skill you can be graded on, a lab comes right after it. A lab gives you a short task on a fresh machine and checks your result. The module ends with a summary and a short quiz.
 
 ## By the end of this section
 
 You will be able to:
 
+- check that your Podman runs rootless;
 - show with `podman top` which host user runs each process of a container;
 - explain why a rootless container does less damage than a rootful one;
-- read `/etc/subuid` and the user ID map of your user namespace;
-- fix a permission error on a bind-mounted folder with `podman unshare chown`;
-- publish a rootless web server on a port above 1024 and explain why port 80 fails;
-- name the network program and the storage folder of rootless Podman.
+- name jobs that still need root on the host;
+- tell the store of rootful Podman from the store of your user.

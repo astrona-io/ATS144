@@ -1,0 +1,130 @@
+# Knowledge check for module 30 of section 030. Contract: scripts/ci/question-bank.schema.json.
+# Keep question ids stable once published.
+schema_version: 1
+kind: question_bank
+id: ats144-030-03
+course_id: ATS144
+status: alpha
+provenance: Original practice material written for this course; not official exam questions.
+scope:
+  type: module
+  id: section-030/module-30
+  title: cgroups v2 Delegation
+placement:
+  position: after
+  reading: sections/section-030/module-30/course-100-summary.md
+questions:
+- id: ats144-030-03-q01
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Explain what a cgroup controller is.
+  source_readings:
+  - sections/section-030/module-30/course-010-controllers-and-delegation.md
+  prompt: Which controller enforces `--pids-limit`?
+  options:
+  - id: a
+    text: pids
+    explanation: Correct.
+  - id: b
+    text: cpu
+    explanation: cpu limits CPU time.
+  - id: c
+    text: memory
+    explanation: memory limits memory use.
+  correct_option: a
+  explanation: The pids controller limits the number of processes in a cgroup.
+- id: ats144-030-03-q02
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Read which controllers systemd delegates to a user session.
+  source_readings:
+  - sections/section-030/module-30/course-010-controllers-and-delegation.md
+  prompt: Which file lists the controllers that rootless Podman of student can use?
+  options:
+  - id: a
+    text: /sys/fs/cgroup/user.slice/user-1001.slice/user@1001.service/cgroup.controllers
+    explanation: Correct.
+  - id: b
+    text: /etc/subuid
+    explanation: That file holds subordinate UID ranges.
+  - id: c
+    text: ~/.config/containers/containers.conf
+    explanation: Podman cannot use a controller that systemd did not delegate.
+  correct_option: a
+  explanation: systemd delegates controllers to the subtree of user@1001.service.
+- id: ats144-030-03-q03
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Set limits on a rootless container and read them inside it.
+  source_readings:
+  - sections/section-030/module-30/course-010-controllers-and-delegation.md
+  prompt: A container runs with `--cpus 0.5`. What does `cat /sys/fs/cgroup/cpu.max` print inside it?
+  options:
+  - id: a
+    text: "0.5"
+    explanation: cpu.max holds a time and a period.
+  - id: b
+    text: 50000 100000
+    explanation: Correct.
+  - id: c
+    text: max 100000
+    explanation: max means no limit.
+  correct_option: b
+  explanation: 50000 microseconds in each period of 100000 is half a CPU.
+- id: ats144-030-03-q04
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Recognise the error of a controller that is not delegated.
+  source_readings:
+  - sections/section-030/module-30/course-020-delegate-more-controllers.md
+  prompt: "`podman run --cpuset-cpus 0 ...` fails with ``crun: controller `cpuset` is not available``. What is the cause?"
+  options:
+  - id: a
+    text: The machine has only one CPU.
+    explanation: CPU 0 exists on every machine.
+  - id: b
+    text: systemd does not delegate the cpuset controller to the user session.
+    explanation: Correct.
+  - id: c
+    text: The image does not support cpuset.
+    explanation: Images do not take part in cgroup limits.
+  correct_option: b
+  explanation: An administrator adds cpuset with a drop-in for user@.service.
+- id: ats144-030-03-q05
+  type: single_choice
+  difficulty: intermediate
+  learning_objective: Delegate more controllers with a systemd drop-in file.
+  source_readings:
+  - sections/section-030/module-30/course-020-delegate-more-controllers.md
+  prompt: Where does the drop-in file that delegates cpuset to every user go?
+  options:
+  - id: a
+    text: ~/.config/systemd/user/delegate.conf
+    explanation: That folder holds units of the user session, not the unit that starts it.
+  - id: b
+    text: /etc/systemd/system/user@.service.d/delegate.conf
+    explanation: Correct.
+  - id: c
+    text: /etc/containers/containers.conf
+    explanation: Podman cannot delegate controllers itself.
+  correct_option: b
+  explanation: Drop-in files for user@.service apply to the user session of every user.
+- id: ats144-030-03-q06
+  type: single_choice
+  difficulty: beginner
+  learning_objective: Delegate more controllers with a systemd drop-in file.
+  source_readings:
+  - sections/section-030/module-30/course-020-delegate-more-controllers.md
+  prompt: You saved the drop-in file, but cgroup.controllers has not changed. What is missing?
+  options:
+  - id: a
+    text: sudo systemctl daemon-reload
+    explanation: Correct.
+  - id: b
+    text: podman system reset
+    explanation: That removes all your containers and images.
+  - id: c
+    text: A reboot is the only way.
+    explanation: daemon-reload turns the controllers on in the running session.
+  correct_option: a
+  explanation: systemd reads unit files only when it starts or reloads.
